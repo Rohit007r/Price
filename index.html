@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flash Price Finder</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="https://www.flash.co/favicon.ico">
+</head>
+<body class="bg-gray-50 flex flex-col items-center justify-center min-h-screen text-gray-800">
+
+  <div class="bg-white shadow-xl rounded-2xl p-8 w-[90%] max-w-md text-center">
+    <h1 class="text-3xl font-bold text-indigo-600 mb-2">Flash Price Finder</h1>
+    <p class="text-sm text-gray-500 mb-6">Paste your product link below to compare prices instantly</p>
+
+    <input 
+      type="url" 
+      id="productLink" 
+      placeholder="Paste product link here..." 
+      class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    >
+
+    <button 
+      onclick="redirectToFlash()" 
+      class="mt-5 w-full bg-indigo-600 hover:bg-indigo-700 text-white py-3 rounded-xl font-semibold transition-all">
+      Search Now
+    </button>
+
+    <p id="errorMsg" class="text-red-500 text-sm mt-3 hidden">⚠️ Please enter a valid link!</p>
+  </div>
+
+  <footer class="mt-10 text-gray-400 text-sm">
+    © 2025 Flash Price Finder | Built by Rohit
+  </footer>
+
+  <script>
+    function redirectToFlash() {
+      const input = document.getElementById("productLink").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+
+      if (!input.startsWith("http")) {
+        errorMsg.classList.remove("hidden");
+        return;
+      }
+
+      errorMsg.classList.add("hidden");
+      
+      // Ensure https://www.flash.co/ is added before the original link (without double https)
+      const formatted = input.replace(/^https?:\/\//, "");
+      const newUrl = "https://www.flash.co/" + formatted;
+
+      window.open(newUrl, "_blank");
+    }
+  </script>
+</body>
+</html>
